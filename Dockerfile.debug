@@ -1,0 +1,22 @@
+# Dockerfile.debug
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y git build-essential curl && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+
+RUN pip install --upgrade pip
+
+# Install torch from PyTorch cpu index explicitly
+RUN pip install --index-url https://download.pytorch.org/whl/cpu torch
+
+# Install the rest from PyPI (transformers, etc.)
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY debug_model.py .
+
+ENV MODEL_NAME=distilgpt2
+
+CMD ["python", "debug_model.py"]

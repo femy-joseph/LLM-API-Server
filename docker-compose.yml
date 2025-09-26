@@ -1,0 +1,13 @@
+version: "3.9"
+services:
+  llm-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8080:8080"
+    environment:
+      - MODEL_NAME=distilgpt2
+    volumes:
+      - ./:/app # hot reload for development
+    command: uvicorn main:app --host 0.0.0.0 --port 8080 --reload --workers 1

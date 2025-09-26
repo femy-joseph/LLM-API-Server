@@ -1,0 +1,4 @@
+fastapi
+uvicorn[standard]
+transformers>=4.30.0
+# add other deps you used (requests, pydantic already part of fastapi)
